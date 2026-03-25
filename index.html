@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aguirre's Landscaping LLC — Painesville, OH</title>
+<meta name="description" content="Professional landscaping services in Painesville, OH. Lawn mowing, mulching, seeding, stone & brick work, walkway design. Free estimates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   TOKENS — matching Bear Landscapes palette
+══════════════════════════════════════════ */
+:root {
+  --dark:       #1c2a1c;   /* dark section bg */
+  --brand:      #2d6a2d;   /* primary green */
+  --brand-lt:   #3d8a3d;
+  --mid:        #84b475;   /* eyebrow / icon color */
+  --light:      #9ed58c;   /* accent light green */
+  --cream:      #edefec;   /* testimonials / site bg */
+  --white:      #ffffff;
+  --body-dark:  #1e1e1e;
+  --gold:       #f5a623;
+
+  --font: 'Red Hat Display', sans-serif;
+
+  /* Bear's signature corner motif values */
+  --r-card:  50px;
+  --r-panel: 100px;
+}
+
+/* ══════════════════════════════════════════
+   RESET
+══════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body { font-family:var(--font); background:var(--cream); color:var(--body-dark); line-height:1.65; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+img  { display:block; max-width:100%; height:auto; }
+a    { text-decoration:none; color:inherit; }
+button { font-family:var(--font); cursor:pointer; border:none; background:none; }
+ul { list-style:none; }
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+[data-sr] { opacity:0; transform:translateY(28px); transition:opacity .75s cubic-bezier(.16,1,.3,1), transform .75s cubic-bezier(.16,1,.3,1); }
+[data-sr="left"]  { transform:translateX(-28px); }
+[data-sr="right"] { transform:translateX(28px); }
+[data-sr].in { opacity:1 !important; transform:none !important; }
+[data-d="1"]{ transition-delay:.10s }
+[data-d="2"]{ transition-delay:.18s }
+[data-d="3"]{ transition-delay:.26s }
+[data-d="4"]{ transition-delay:.34s }
+[data-d="5"]{ transition-delay:.42s }
+
+/* ══════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════ */
+.wrap { max-width:1200px; margin:0 auto; padding:0 40px; }
+
+/* ══════════════════════════════════════════
+   TYPE HELPERS
+══════════════════════════════════════════ */
+.eyebrow {
+  display:block;
+  font-size:.875rem; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase;
+  color:var(--mid); margin-bottom:14px;
+}
+.eyebrow-light { color:var(--light); }
+
+h2.section-h {
+  font-size:clamp(2rem,4vw,2.8rem);
+  font-weight:700; line-height:1.12;
+  text-transform:capitalize;
+  color:var(--dark); margin-bottom:18px;
+}
+h2.section-h.light { color:var(--white); }
+
+p.section-p {
+  font-size:1.0625rem; font-weight:400;
+  line-height:1.8; color:#3d4a3d;
+}
+p.section-p.light { color:rgba(255,255,255,.72); }
+
+/* ══════════════════════════════════════════
+   BUTTONS — Bear's almost-square style
+══════════════════════════════════════════ */
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font); font-size:.9rem;
+  font-weight:500; line-height:1;
+  padding:14px 26px; border-radius:3px;
+  cursor:pointer; border:1px solid transparent;
+  transition:background .3s, color .3s, border-color .3s, transform .25s;
+  white-space:nowrap;
+}
+.btn svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; transition:transform .3s; }
+.btn:hover svg { transform:translateX(4px); }
+
+.btn-primary { background:var(--brand); color:var(--white); border-color:var(--brand); }
+.btn-primary:hover { background:var(--brand-lt); border-color:var(--brand-lt); transform:translateY(-2px); }
+
+.btn-outline { background:transparent; color:var(--white); border-color:rgba(255,255,255,.5); }
+.btn-outline:hover { background:rgba(255,255,255,.12); border-color:var(--white); transform:translateY(-2px); }
+
+.btn-outline-dark { background:transparent; color:var(--dark); border-color:var(--dark); }
+.btn-outline-dark:hover { background:var(--dark); color:var(--white); transform:translateY(-2px); }
+
+/* Link button — Bear's underline-slide style */
+.btn-link {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:1rem; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase;
+  color:var(--light); background:none; border:none;
+  padding:0; cursor:pointer;
+  position:relative;
+}
+.btn-link::after {
+  content:''; position:absolute;
+  bottom:-3px; left:0; right:0; height:1.5px;
+  background:var(--light);
+  transform:scaleX(0); transform-origin:right;
+  transition:transform .3s ease;
+}
+.btn-link:hover::after { transform:scaleX(1); transform-origin:left; }
+
+/* ══════════════════════════════════════════
+   FANCY DOTTED DIVIDER (Bear signature)
+══════════════════════════════════════════ */
+.divider {
+  display:flex; align-items:center; gap:0;
+  margin-bottom:28px;
+  height:20px;
+}
+.divider-line {
+  flex:1; height:1px;
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0, rgba(255,255,255,.25) 4px, transparent 4px, transparent 12px);
+}
+.divider-line-dark {
+  background-image:repeating-linear-gradient(90deg, rgba(45,106,45,.35) 0, rgba(45,106,45,.35) 4px, transparent 4px, transparent 12px);
+}
+.divider-icon { margin:0 12px; color:var(--mid); flex-shrink:0; }
+.divider-icon svg { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ══════════════════════════════════════════
+   TOP BAR
+══════════════════════════════════════════ */
+#topbar {
+  background:var(--dark); padding:10px 0;
+  position:relative; z-index:300;
+}
+.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.topbar-items { display:flex; align-items:center; gap:24px; }
+.topbar-item { display:flex; align-items:center; gap:7px; font-size:.82rem; font-weight:500; color:rgba(255,255,255,.7); }
+.topbar-item svg { width:13px; height:13px; stroke:var(--mid); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+.topbar-social { display:flex; gap:14px; }
+.topbar-social a { color:rgba(255,255,255,.45); transition:color .25s; display:flex; align-items:center; }
+.topbar-social a:hover { color:var(--mid); }
+.topbar-social svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ══════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════ */
+#nav {
+  position:sticky; top:0; z-index:290;
+  background:rgba(18,15,15,.86);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  box-shadow:5px 20px 75px rgba(0,0,0,.14);
+}
+.nav-inner {
+  display:flex; align-items:center;
+  justify-content:space-between; height:72px; gap:20px;
+}
+.nav-logo { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.nav-logo-img { width:44px; height:44px; border-radius:6px; overflow:hidden; flex-shrink:0; }
+.nav-logo-img img { width:100%; height:100%; object-fit:cover; }
+.nav-logo-name { font-size:1.05rem; font-weight:700; color:var(--white); line-height:1.15; }
+.nav-logo-sub { display:block; font-size:.6rem; font-weight:400; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.4); margin-top:1px; }
+
+.nav-links { display:flex; align-items:center; gap:0; flex:1; justify-content:center; }
+.nav-links a {
+  font-size:.875rem; font-weight:500; letter-spacing:.01em;
+  color:rgba(255,255,255,.78);
+  padding:20px 18px; transition:color .25s;
+}
+.nav-links a:hover, .nav-links a.active { color:var(--white); }
+
+.nav-cta { flex-shrink:0; }
+.nav-cta .btn { font-size:.82rem; font-weight:600; letter-spacing:.04em; padding:12px 22px; }
+
+/* Hamburger */
+.ham { display:none; flex-direction:column; gap:6px; padding:6px; }
+.ham span { display:block; width:28px; height:3px; background:var(--white); border-radius:0; transition:.3s; }
+.ham.open span:nth-child(1) { transform:translateY(9px) rotate(45deg); }
+.ham.open span:nth-child(2) { opacity:0; }
+.ham.open span:nth-child(3) { transform:translateY(-9px) rotate(-45deg); }
+
+.mob-menu {
+  position:fixed; inset:0; background:var(--dark); z-index:800;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:32px; opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.mob-menu.open { opacity:1; pointer-events:all; }
+.mob-menu a { font-size:2rem; font-weight:700; color:var(--white); transition:color .25s; }
+.mob-menu a:hover { color:var(--mid); }
+.mob-x { position:absolute; top:24px; right:28px; font-size:2rem; color:rgba(255,255,255,.6); }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+#hero {
+  position:relative; height:100dvh; min-height:640px;
+  display:flex; align-items:center; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:url('photos/hero-main.jpeg') center/cover no-repeat;
+  will-change:transform;
+}
+/* Bear's gradient: 45deg from black bottom-left, fading to transparent */
+.hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(45deg, #000 0%, rgba(0,0,0,0) 100%);
+  opacity:.72;
+}
+.hero-content {
+  position:relative; z-index:2;
+  padding:250px 0 0 0;
+  max-width:70%;
+}
+.hero-h1 {
+  font-size:clamp(2.4rem,5vw,3.75rem); font-weight:700;
+  line-height:1.12; text-transform:capitalize;
+  color:var(--white);
+  text-shadow:5px 20px 75px #120f0f;
+  margin-bottom:28px;
+}
+.hero-h1 span { display:block; color:var(--mid); }
+.hero-sub {
+  font-size:1.125rem; font-weight:400;
+  color:rgba(255,255,255,.8); margin-bottom:32px;
+  line-height:1.6;
+}
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+
+/* ══════════════════════════════════════════
+   ABOUT SPLIT — white bg, 40/60
+══════════════════════════════════════════ */
+#about { background:var(--white); padding:72px 0; }
+.about-grid { display:grid; grid-template-columns:40% 60%; gap:0; align-items:center; }
+.about-text { padding-right:60px; padding-bottom:40px; }
+.about-text .eyebrow { margin-bottom:12px; }
+.about-h2 { font-size:clamp(1.8rem,3.5vw,2.5rem); font-weight:700; text-transform:capitalize; color:var(--dark); line-height:1.12; margin-bottom:18px; }
+.about-body { font-size:1.0625rem; line-height:1.8; color:#3d4a3d; margin-bottom:28px; }
+.about-checklist { margin-bottom:32px; display:flex; flex-direction:column; gap:12px; }
+.about-checklist li { display:flex; align-items:flex-start; gap:10px; font-size:.95rem; line-height:1.55; }
+.about-checklist li svg { width:17px; height:17px; stroke:var(--brand); fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; margin-top:2px; }
+
+/* Bear's signature: border-top-left-radius: 100px on the image */
+.about-img {
+  width:100%; aspect-ratio:4/3; object-fit:cover;
+  border-top-left-radius:var(--r-panel);
+  display:block;
+}
+
+/* ══════════════════════════════════════════
+   FEATURES — dark bg, 30/70 split
+   Right panel has diagonal corner motif
+══════════════════════════════════════════ */
+#features { background:var(--dark); padding:60px 0; }
+.features-grid { display:grid; grid-template-columns:30% 70%; gap:0; align-items:center; }
+.features-heading { padding-right:48px; }
+.features-heading .divider { margin-bottom:28px; }
+.features-h2 { font-size:clamp(1.8rem,3vw,2.5rem); font-weight:700; line-height:1.12; text-transform:capitalize; color:var(--white); }
+
+/* The big rounded panel — Bear's border-top-left-radius + border-bottom-right-radius motif */
+.features-panel {
+  background:var(--brand);
+  border-top-left-radius:var(--r-panel);
+  border-bottom-right-radius:var(--r-panel);
+  padding:60px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+.feat-item { text-align:center; }
+.feat-icon {
+  font-size:115px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px;
+}
+.feat-icon svg { width:80px; height:80px; stroke:var(--light); fill:none; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+.feat-h { font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:10px; line-height:1.3; }
+.feat-p { font-size:.9rem; color:rgba(255,255,255,.72); line-height:1.7; }
+
+/* ══════════════════════════════════════════
+   BUILT WITH PURPOSE — dark bg, 60/40, circular image
+══════════════════════════════════════════ */
+#purpose { background:var(--dark); padding:72px 0; border-top:1px solid rgba(255,255,255,.06); }
+.purpose-grid { display:grid; grid-template-columns:60% 40%; gap:0; align-items:center; }
+.purpose-text { padding-right:80px; padding-bottom:60px; }
+.purpose-text .eyebrow { color:var(--mid); }
+.purpose-h2 { font-size:clamp(1.8rem,3.5vw,2.5rem); font-weight:700; line-height:1.12; text-transform:capitalize; color:var(--white); margin-bottom:18px; }
+.purpose-p { font-size:1.0625rem; line-height:1.8; color:rgba(255,255,255,.72); margin-bottom:32px; }
+
+/* Circular image — Bear's pattern: border-radius:100%, aspect-ratio:1/1, max-width:500px, width:80% */
+.purpose-img-wrap { display:flex; justify-content:center; align-items:center; }
+.purpose-img {
+  width:100%; max-width:667px;
+  aspect-ratio:1/1; object-fit:cover;
+  border-radius:100%;
+  display:block;
+}
+
+/* ══════════════════════════════════════════
+   SECTION DIVIDER
+══════════════════════════════════════════ */
+.section-divider {
+  background:var(--dark);
+  padding:0;
+}
+.section-divider-inner {
+  display:flex; align-items:center; gap:20px;
+  max-width:1280px; margin:0 auto; padding:0 40px;
+}
+.section-divider-line {
+  flex:1; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(158,213,140,.35), transparent);
+}
+.section-divider-icon {
+  width:36px; height:36px; flex-shrink:0;
+  stroke:rgba(158,213,140,.5); fill:none;
+  stroke-width:1.5; stroke-linecap:round;
+}
+
+/* ══════════════════════════════════════════
+   GALLERY SLIDER — two-tone gradient
+══════════════════════════════════════════ */
+#gslider {
+  background:var(--dark);
+  padding:60px 0;
+}
+.gslider-inner { display:grid; grid-template-columns:30% 70%; align-items:center; gap:0; }
+.gslider-label { padding-right:40px; }
+.gslider-label .eyebrow { color:var(--light); }
+.gslider-label .section-h { color:var(--white); margin-bottom:0; font-size:clamp(1.4rem,2.2vw,1.9rem); }
+
+.gslider-overflow {
+  overflow:hidden;
+  width:100%;
+  min-width:0;
+}
+.gslider-track {
+  display:flex;
+  width:max-content;
+  animation:marquee-left 60s linear infinite;
+}
+.gslider-track:hover { animation-play-state:paused; }
+.gslider-set {
+  display:flex;
+  gap:16px;
+  flex-shrink:0;
+  padding-right:16px; /* match gap so loop is seamless */
+}
+@keyframes marquee-left {
+  from { transform:translateX(0); }
+  to   { transform:translateX(-3552px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .gslider-track { animation:none; }
+}
+.gslider-item {
+  flex:0 0 280px; height:210px;
+  overflow:hidden;
+  border-top-left-radius:var(--r-card);
+  border-bottom-right-radius:var(--r-card);
+  position:relative; cursor:zoom-in;
+}
+.gslider-item img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.gslider-item:hover img { transform:scale(1.1); }
+
+/* ══════════════════════════════════════════
+   TESTIMONIALS — cream bg, diagonal corner cards
+══════════════════════════════════════════ */
+#testimonials { background:var(--cream); padding:72px 0; }
+.testimonials-header { text-align:center; margin-bottom:56px; }
+.testimonials-header .eyebrow { margin-bottom:10px; }
+.testimonials-header .section-h { margin-bottom:0; }
+
+/* Review marquee */
+.rev-overflow { overflow:hidden; width:100%; }
+.rev-track {
+  display:flex;
+  width:max-content;
+  animation:rev-scroll 90s linear infinite;
+}
+.rev-track:hover { animation-play-state:paused; }
+.rev-set { display:flex; gap:20px; flex-shrink:0; padding-right:20px; }
+@keyframes rev-scroll {
+  from { transform:translateX(0); }
+  to   { transform:translateX(-6840px); }
+}
+@media (prefers-reduced-motion:reduce) { .rev-track { animation:none; } }
+
+.t-card {
+  background:var(--brand);
+  border-top-left-radius:var(--r-card);
+  border-bottom-right-radius:var(--r-card);
+  padding:28px 30px;
+  width:360px; flex-shrink:0;
+  display:flex; flex-direction:column;
+}
+.t-stars { color:var(--mid); font-size:1.1rem; letter-spacing:3px; margin-bottom:14px; }
+.t-quote {
+  font-size:.925rem; font-weight:400;
+  line-height:1.75; color:rgba(255,255,255,.9);
+  font-style:italic; flex:1;
+  display:-webkit-box; -webkit-line-clamp:5;
+  -webkit-box-orient:vertical; overflow:hidden;
+  margin-bottom:20px;
+}
+.t-reviewer { display:flex; align-items:center; gap:12px; margin-top:auto; }
+.t-av {
+  width:40px; height:40px; border-radius:50%; flex-shrink:0;
+  background:var(--dark);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; font-weight:700; color:var(--white);
+}
+.t-name { font-size:.9rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--white); }
+.t-role { font-size:.72rem; color:rgba(255,255,255,.5); margin-top:2px; }
+.t-cta { text-align:center; margin-top:40px; }
+
+/* ══════════════════════════════════════════
+   SERVICES — white intro, then green 2-col
+══════════════════════════════════════════ */
+#services-intro { background:var(--white); padding:80px 0 0; text-align:center; }
+#services-intro .section-h { margin-bottom:14px; }
+
+#services-cards { background:var(--brand); padding:60px 0 80px; }
+.svc-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.svc-item { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+.svc-icon-wrap {
+  /* Bear: big circle, dark green bg, giant icon */
+  width:160px; height:160px;
+  border-radius:999px;
+  background:var(--dark);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:24px; flex-shrink:0;
+}
+.svc-icon-wrap svg {
+  width:80px; height:80px;
+  stroke:var(--light); fill:none;
+  stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round;
+}
+.svc-name { font-size:1.4rem; font-weight:700; color:var(--white); margin-bottom:12px; }
+.svc-desc { font-size:1rem; line-height:1.75; color:rgba(255,255,255,.72); margin-bottom:20px; max-width:440px; }
+
+.svc-list { display:flex; flex-direction:column; gap:8px; margin-bottom:24px; }
+.svc-list li { display:flex; align-items:center; gap:9px; font-size:.9rem; color:rgba(255,255,255,.7); }
+.svc-list li::before { content:''; display:block; width:6px; height:6px; background:var(--light); flex-shrink:0; }
+
+/* ══════════════════════════════════════════
+   FULL-BLEED IMAGE SECTION
+══════════════════════════════════════════ */
+#reliable {
+  position:relative;
+  background:url('photos/reliable-bg.jpg') center/cover no-repeat;
+  padding:200px 0;
+}
+#reliable::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.35) 100%);
+}
+.reliable-inner { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:end; }
+.reliable-h {
+  font-size:clamp(1.4rem,2.5vw,1.75rem);
+  font-weight:700; line-height:1.5;
+  letter-spacing:.02em; color:var(--white);
+  text-shadow:20px 20px 50px #120f0f;
+}
+.reliable-right { }
+.reliable-label { font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--mid); margin-bottom:14px; display:block; }
+.reliable-p { font-size:1rem; color:rgba(255,255,255,.72); line-height:1.75; }
+
+/* ══════════════════════════════════════════
+   PORTFOLIO GALLERY — white, 30/70 split
+   Images with diagonal corner motif
+══════════════════════════════════════════ */
+#portfolio { background:var(--white); padding:72px 0; }
+.portfolio-grid { display:grid; grid-template-columns:30% 70%; gap:60px; align-items:start; }
+.portfolio-text { padding-top:8px; }
+.portfolio-text .eyebrow { margin-bottom:12px; }
+.portfolio-h2 { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:700; text-transform:capitalize; color:var(--dark); line-height:1.12; margin-bottom:20px; }
+.portfolio-p { font-size:.975rem; line-height:1.75; color:#3d4a3d; margin-bottom:28px; }
+
+/* Bear's gallery card motif: border-top-left-radius + border-bottom-right-radius */
+.portfolio-imgs { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.portfolio-img {
+  aspect-ratio:1/1; overflow:hidden; cursor:zoom-in;
+  border-top-left-radius:var(--r-card);
+  border-bottom-right-radius:var(--r-card);
+  position:relative;
+}
+.portfolio-img img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .55s cubic-bezier(.16,1,.3,1);
+}
+.portfolio-img:hover img { transform:scale(1.07); }
+
+/* ══════════════════════════════════════════
+   CTA SECTION — parallax dark overlay, botanical SVG
+══════════════════════════════════════════ */
+#cta {
+  position:relative;
+  background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=85') center/cover no-repeat;
+  background-attachment:fixed;
+  padding:120px 0;
+  text-align:center;
+}
+#cta::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(0deg, var(--dark) 15%, rgba(28,42,28,.75) 100%);
+}
+.cta-inner { position:relative; z-index:1; }
+/* Bear's 275px decorative botanical SVG */
+.cta-botanical { margin:0 auto 32px; color:var(--mid); opacity:.45; }
+.cta-botanical svg { width:200px; height:200px; stroke:currentColor; fill:none; stroke-width:.8; stroke-linecap:round; stroke-linejoin:round; }
+.cta-h { font-size:clamp(2rem,4vw,3rem); font-weight:700; text-transform:capitalize; color:var(--white); margin-bottom:16px; line-height:1.12; }
+.cta-p { font-size:1.0625rem; color:rgba(255,255,255,.72); margin-bottom:36px; line-height:1.75; }
+.cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+/* ══════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════ */
+#contact { background:var(--cream); padding:72px 0; }
+.contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:80px; align-items:start; }
+.contact-lbl { display:block; margin-bottom:12px; }
+.contact-h { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:700; text-transform:capitalize; color:var(--dark); line-height:1.12; margin-bottom:18px; }
+.contact-p { font-size:.975rem; color:#3d4a3d; line-height:1.75; margin-bottom:32px; }
+.contact-details { display:flex; flex-direction:column; gap:18px; margin-bottom:32px; }
+.cdet { display:flex; align-items:flex-start; gap:13px; }
+.cdet-icon { width:40px; height:40px; background:var(--white); border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 2px 8px rgba(0,0,0,.07); }
+.cdet-icon svg { width:17px; height:17px; stroke:var(--brand); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.cdet-lbl { font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#7a8a7a; margin-bottom:2px; }
+.cdet-val { font-size:.93rem; color:var(--dark); }
+.cdet-val a { color:var(--brand); transition:color .25s; }
+.cdet-val a:hover { color:var(--brand-lt); }
+.soc-row { display:flex; gap:10px; }
+.soc-pill { display:inline-flex; align-items:center; gap:8px; font-size:.8rem; font-weight:600; letter-spacing:.04em; color:var(--dark); border:1.5px solid rgba(0,0,0,.15); padding:9px 16px; border-radius:3px; transition:border-color .25s, background .25s, transform .25s; }
+.soc-pill svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.soc-pill:hover { border-color:var(--brand); background:rgba(45,106,45,.06); transform:translateY(-2px); }
+
+/* Form */
+.form-card { background:var(--white); border-radius:3px; padding:44px 40px; box-shadow:0 4px 24px rgba(0,0,0,.08); }
+.form-hd { font-size:1.5rem; font-weight:700; color:var(--dark); margin-bottom:28px; }
+.form-row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.fg { margin-bottom:16px; }
+.fg label { display:block; font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#7a8a7a; margin-bottom:7px; }
+.fg input, .fg select, .fg textarea {
+  width:100%; padding:12px 14px;
+  border:1.5px solid #dde4dd; border-radius:3px;
+  background:var(--cream); font-family:var(--font); font-size:.94rem; color:var(--dark);
+  outline:none; transition:border-color .25s, box-shadow .25s;
+  -webkit-appearance:none;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(45,106,45,.1); background:var(--white); }
+.fg input.err, .fg select.err { border-color:#c0392b; }
+.fg textarea { resize:vertical; min-height:100px; }
+.fg select {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%237a8a7a' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position:right 11px center; background-repeat:no-repeat; background-size:20px; padding-right:40px; cursor:pointer;
+}
+.btn-submit {
+  width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+  font-family:var(--font); font-size:.92rem; font-weight:500; letter-spacing:.04em;
+  color:var(--white); background:var(--brand); padding:15px;
+  border-radius:3px; border:1px solid var(--brand); cursor:pointer;
+  transition:background .25s, transform .25s;
+}
+.btn-submit svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s; }
+.btn-submit:hover { background:var(--brand-lt); border-color:var(--brand-lt); transform:translateY(-1px); }
+.btn-submit:hover svg { transform:translateX(4px); }
+.btn-submit:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+.form-success { display:none; text-align:center; padding:48px 20px; }
+.form-success.show { display:block; }
+.fs-icon { width:56px; height:56px; background:rgba(45,106,45,.1); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 18px; }
+.fs-icon svg { width:26px; height:26px; stroke:var(--brand); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.fs-h { font-size:1.5rem; font-weight:700; color:var(--brand); margin-bottom:10px; }
+.fs-p { font-size:.94rem; color:#3d4a3d; line-height:1.7; }
+
+/* ══════════════════════════════════════════
+   FOOTER — dark green, 4 columns
+══════════════════════════════════════════ */
+footer { background:var(--dark); padding:60px 0 40px; }
+.footer-grid {
+  display:grid; grid-template-columns:30% 30% 20% 20%;
+  gap:30px; text-align:center;
+  padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  margin-bottom:24px;
+}
+.footer-brand { }
+.footer-logo { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:16px; }
+.footer-logo-img { width:44px; height:44px; border-radius:6px; overflow:hidden; }
+.footer-logo-img img { width:100%; height:100%; object-fit:cover; }
+.footer-logo-name { font-size:1rem; font-weight:700; color:var(--white); line-height:1.15; text-align:left; }
+.footer-logo-name span { color:var(--mid); }
+.footer-tagline { font-size:.88rem; color:rgba(255,255,255,.45); line-height:1.7; margin-bottom:20px; max-width:300px; margin-left:auto; margin-right:auto; }
+.footer-social { display:flex; gap:12px; justify-content:center; }
+.f-soc { width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.15); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.45); transition:border-color .25s, color .25s; }
+.f-soc svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.f-soc:hover { border-color:var(--mid); color:var(--mid); }
+
+.footer-col h4 { font-size:.875rem; font-weight:700; color:var(--white); margin-bottom:18px; letter-spacing:.02em; }
+.footer-col ul { display:flex; flex-direction:column; gap:10px; align-items:center; }
+.footer-col ul a { font-size:.875rem; color:rgba(255,255,255,.5); line-height:1.2; transition:color .25s; }
+.footer-col ul a:hover { color:var(--mid); }
+
+.footer-contact { display:flex; flex-direction:column; gap:12px; align-items:center; }
+.fci { display:flex; align-items:flex-start; gap:9px; text-align:left; }
+.fci svg { width:13px; height:13px; stroke:var(--mid); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; margin-top:3px; }
+.fci span, .fci a { font-size:.85rem; color:rgba(255,255,255,.5); line-height:1.5; transition:color .25s; }
+.fci a:hover { color:var(--mid); }
+
+.footer-bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.footer-copy { font-size:.75rem; font-weight:300; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.25); }
+.back-top { font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.3); display:flex; align-items:center; gap:6px; cursor:pointer; transition:color .25s; background:none; border:none; }
+.back-top svg { width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.back-top:hover { color:var(--mid); }
+
+/* Lightbox */
+.lb { position:fixed; inset:0; z-index:900; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s; }
+.lb.open { opacity:1; pointer-events:all; }
+.lb img { max-width:90vw; max-height:88vh; border-radius:8px; }
+.lb-x { position:absolute; top:22px; right:26px; font-size:2rem; color:rgba(255,255,255,.6); cursor:pointer; line-height:1; background:none; border:none; transition:color .2s; }
+.lb-x:hover { color:var(--white); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width:1100px) {
+  .about-grid   { grid-template-columns:1fr; }
+  .about-text   { padding-right:0; padding-bottom:0; }
+  .about-img    { border-radius:var(--r-card) 0; max-height:460px; }
+  .features-grid { grid-template-columns:1fr; gap:40px; }
+  .features-heading { padding-right:0; }
+  .features-panel { grid-template-columns:1fr 1fr; }
+  .purpose-grid { grid-template-columns:1fr; gap:52px; }
+  .purpose-text { padding-right:0; padding-bottom:0; }
+  .portfolio-grid { grid-template-columns:1fr; gap:48px; }
+  .gslider-inner { grid-template-columns:1fr; gap:32px; }
+  .gslider-track { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; gap:52px; }
+  .footer-grid  { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:768px) {
+  .wrap { padding:0 22px; }
+  #about,#features,#purpose,#gslider,#testimonials,#portfolio,#cta,#contact { padding:52px 0; }
+  #services-intro { padding:64px 0 0; }
+  #services-cards { padding:48px 0 72px; }
+  .nav-links, .nav-cta { display:none; }
+  .ham { display:flex; }
+  .hero-content { max-width:100%; padding-top:160px; }
+  .t-grid { grid-template-columns:1fr; }
+  .svc-grid { grid-template-columns:1fr; }
+  .portfolio-imgs { grid-template-columns:1fr; }
+  .reliable-inner { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr; }
+  .footer-bottom { flex-direction:column; align-items:center; text-align:center; }
+  .hero-btns { flex-direction:column; align-items:flex-start; }
+  .cta-btns { flex-direction:column; align-items:center; }
+  .form-card { padding:28px 20px; }
+  .form-row2 { grid-template-columns:1fr; }
+  #reliable { padding:120px 0; background-attachment:scroll; }
+  #cta { background-attachment:scroll; }
+}
+@media (max-width:540px) {
+  .features-panel { grid-template-columns:1fr; }
+  .hero-h1 { font-size:2.2rem; }
+  .topbar-items > *:nth-child(n+3) { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ TOP BAR ════════ -->
+<div id="topbar">
+  <div class="wrap">
+    <div class="topbar-inner">
+      <div class="topbar-items">
+        <span class="topbar-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Free Estimates Available
+        </span>
+        <span class="topbar-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Painesville, OH
+        </span>
+        <span class="topbar-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Mon–Sat: 7am – 7pm
+        </span>
+      </div>
+      <div class="topbar-social">
+        <a href="https://nextdoor.com/pages/aguirres-landscaping-llc-painesville-oh" target="_blank" rel="noopener" aria-label="Nextdoor">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ NAV ════════ -->
+<nav id="nav" aria-label="Main navigation">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-img">
+          <img src="https://us1-photo.nextdoor.com//business_logo/e7/9c/e79c9dc01e189e78e458d21e0f027bfa.jpeg" alt="Aguirre's Landscaping LLC logo">
+        </div>
+        <div class="nav-logo-name">
+          Aguirre's Landscaping
+          <span class="nav-logo-sub">Painesville, OH</span>
+        </div>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services-intro">Services</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#gslider">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-primary">Request an Estimate</a>
+      </div>
+      <button class="ham" id="hamBtn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mob-menu" id="mobMenu" role="dialog" aria-modal="true">
+  <button class="mob-x" id="mobX" aria-label="Close">✕</button>
+  <a href="#about"           class="mob-a">About</a>
+  <a href="#services-intro"  class="mob-a">Services</a>
+  <a href="#testimonials"    class="mob-a">Reviews</a>
+  <a href="#gslider"         class="mob-a">Gallery</a>
+  <a href="#contact"         class="mob-a">Contact</a>
+</div>
+
+<!-- ════════ HERO ════════ -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-bg" id="heroBg" role="img" aria-label="Aguirre's Landscaping truck"></div>
+  <div class="hero-overlay"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <h1 class="hero-h1">
+        Professional Landscaping<br>
+        <span>in Northeast Ohio</span>
+      </h1>
+      <p class="hero-sub">Serving Painesville and surrounding Lake County communities with quality craftsmanship and pride.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Request an Estimate</a>
+        <a href="#services-intro" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT SPLIT ════════ -->
+<section id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text" data-sr>
+        <span class="eyebrow">Serving Greater Cleveland Communities</span>
+        <h2 class="about-h2" id="about-h">Discover the Aguirre's Landscaping Difference</h2>
+        <p class="about-body">Luis Aguirre and his crew bring hard work, professionalism, and pride to every job. Based in Painesville, OH, we serve homeowners who want their outdoor spaces to look their absolute best.</p>
+        <ul class="about-checklist">
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> We call the night before every appointment — no surprises</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Meticulous attention to detail on every property</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Transparent, competitive pricing with no hidden costs</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 5-star rated by your neighbors on Nextdoor</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline-dark">Our Story</a>
+      </div>
+      <div data-sr="right">
+        <img class="about-img" src="photos/about-crew.jpg" alt="Luis Aguirre and crew at work" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FEATURES ════════ -->
+<section id="features" aria-label="Why choose us">
+  <div class="wrap">
+    <div class="features-grid">
+      <div class="features-heading" data-sr>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span class="divider-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10c0 2.76-1.12 5.26-2.93 7.07M12 2a10 10 0 0 0-10 10c0 2.76 1.12 5.26 2.93 7.07M12 2v4M4.93 4.93l2.83 2.83M19.07 4.93l-2.83 2.83"/></svg></span>
+          <div class="divider-line"></div>
+        </div>
+        <h2 class="features-h2">The Difference Is in the Details</h2>
+      </div>
+      <div class="features-panel" data-sr="right">
+        <div class="feat-item">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <h3 class="feat-h">Craftsmanship That Lasts</h3>
+          <p class="feat-p">Every job — from mulching to stone work — is done to the highest standard with materials built to endure.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <h3 class="feat-h">Reliable Professional Service</h3>
+          <p class="feat-p">We arrive when we say we will, call ahead the night before, and never leave a job unfinished.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3 class="feat-h">A Crew You Can Trust</h3>
+          <p class="feat-p">Luis and his team treat every property with the care and respect they'd give their own home.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ BUILT WITH PURPOSE ════════ -->
+<section id="purpose" aria-labelledby="purpose-h">
+  <div class="wrap">
+    <div class="purpose-grid">
+      <div class="purpose-text" data-sr>
+        <span class="eyebrow eyebrow-light">Devoted to Outstanding Service</span>
+        <h2 class="purpose-h2" id="purpose-h">Outdoor Spaces Built With Purpose and Precision</h2>
+        <p class="purpose-p">We don't cut corners. From the first estimate to the final cleanup, Aguirre's Landscaping is committed to delivering results that exceed your expectations — every time.</p>
+        <ul class="about-checklist" style="margin-bottom:32px;">
+          <li style="color:rgba(255,255,255,.72)"><svg viewBox="0 0 24 24" style="stroke:#9ed58c"><polyline points="20 6 9 17 4 12"/></svg> Experienced, personally led by Luis Aguirre</li>
+          <li style="color:rgba(255,255,255,.72)"><svg viewBox="0 0 24 24" style="stroke:#9ed58c"><polyline points="20 6 9 17 4 12"/></svg> Competitive quotes — transparent from the start</li>
+          <li style="color:rgba(255,255,255,.72)"><svg viewBox="0 0 24 24" style="stroke:#9ed58c"><polyline points="20 6 9 17 4 12"/></svg> Fast turnaround without sacrificing quality</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get Started Today</a>
+      </div>
+      <div class="purpose-img-wrap" data-sr="right">
+        <img class="purpose-img" src="photos/outdoor-spaces.jpg" alt="Landscaping work in progress" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SECTION DIVIDER ════════ -->
+<div class="section-divider" aria-hidden="true">
+  <div class="section-divider-inner">
+    <div class="section-divider-line"></div>
+    <svg class="section-divider-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="6" fill="none" stroke-width="1.5"/><circle cx="20" cy="20" r="2"/><line x1="20" y1="0" x2="20" y2="11"/><line x1="20" y1="29" x2="20" y2="40"/><line x1="0" y1="20" x2="11" y2="20"/><line x1="29" y1="20" x2="40" y2="20"/></svg>
+    <div class="section-divider-line"></div>
+  </div>
+</div>
+
+<!-- ════════ GALLERY SLIDER ════════ -->
+<section id="gslider" aria-label="Project gallery slider">
+  <div class="wrap">
+    <div class="gslider-inner">
+      <div class="gslider-label">
+        <span class="eyebrow eyebrow-light">Gallery</span>
+        <h2 class="section-h light" style="font-size:clamp(1.4rem,2.2vw,1.9rem)">Crafted Outdoor Spaces That Speak for Themselves</h2>
+      </div>
+      <div class="gslider-overflow">
+        <div class="gslider-track">
+          <!-- Set 1 -->
+          <div class="gslider-set">
+            <div class="gslider-item"><img src="photos/img-backyard.jpeg" alt="Backyard landscaping"></div>
+            <div class="gslider-item"><img src="photos/img-blue-house.jpeg" alt="Blue house landscaping"></div>
+            <div class="gslider-item"><img src="photos/img-white-house.jpeg" alt="White house landscaping"></div>
+            <div class="gslider-item"><img src="photos/img-big-house.jpeg" alt="Large home landscaping"></div>
+            <div class="gslider-item"><img src="photos/img-lake-house.jpeg" alt="Lake house landscaping"></div>
+            <div class="gslider-item"><img src="photos/img-mulch-beds.jpeg" alt="Mulch beds"></div>
+            <div class="gslider-item"><img src="photos/img-driveway1.jpeg" alt="Driveway landscaping"></div>
+            <div class="gslider-item"><img src="photos/img-patio.jpeg" alt="Patio design"></div>
+            <div class="gslider-item"><img src="photos/img-commercial.jpeg" alt="Commercial landscaping"></div>
+            <div class="gslider-item"><img src="photos/img-commercial2.jpeg" alt="Commercial project"></div>
+            <div class="gslider-item"><img src="photos/img-driveway2.jpeg" alt="Driveway project"></div>
+            <div class="gslider-item"><img src="photos/img-mulch-backyard.jpeg" alt="Mulch backyard"></div>
+          </div>
+          <!-- Set 2 — identical copy for seamless loop -->
+          <div class="gslider-set" aria-hidden="true">
+            <div class="gslider-item"><img src="photos/img-backyard.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-blue-house.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-white-house.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-big-house.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-lake-house.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-mulch-beds.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-driveway1.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-patio.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-commercial.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-commercial2.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-driveway2.jpeg" alt=""></div>
+            <div class="gslider-item"><img src="photos/img-mulch-backyard.jpeg" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ TESTIMONIALS ════════ -->
+<section id="testimonials" aria-labelledby="test-h">
+  <div class="wrap">
+    <div class="testimonials-header" data-sr>
+      <span class="eyebrow">What Our Clients Say</span>
+      <h2 class="section-h" id="test-h">Real Feedback From Real Customers</h2>
+    </div>
+
+    <div class="rev-overflow">
+      <div class="rev-track">
+        <!-- Set 1 — 18 reviews -->
+        <div class="rev-set">
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Very hard working crew. We had fourteen yards of mulch put down and grass seed yesterday. The job was done in a few hours. The crew came on the day promised and even called the night before to remind us. The job looks great. Would definitely recommend this company."</p><div class="t-reviewer"><div class="t-av">C</div><div><div class="t-name">Cathy Genelius</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"The Aguirre's team came to redo our existing landscape bricking. The result was perfection. The bricks never looked as beautiful. Great workmanship from hard working guys. I highly recommend them for any job."</p><div class="t-reviewer"><div class="t-av">T</div><div><div class="t-name">Tim M</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Luis has been mowing my lawn all summer long and has always gone above and beyond to make sure everything is done right. I'd trust Luis and his team for any job, and would recommend Aguirre's Landscaping to anyone."</p><div class="t-reviewer"><div class="t-av">N</div><div><div class="t-name">Noah</div><div class="t-role">Local Guide</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"AMAZING work from this whole crew. They show up when they say and they all work hard to achieve every property owner's wishes. Five stars and more! I'll always call on them."</p><div class="t-reviewer"><div class="t-av">M</div><div><div class="t-name">Marcy L Brennan</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"So pleased with the amazing job Aguirre's landscaping did on my yard! They were so professional and responsive to all my questions. We appreciated their attention to detail and impeccable work."</p><div class="t-reviewer"><div class="t-av">A</div><div><div class="t-name">Angel Spagnoletti Pedley</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Exceeded my expectations! Luis and his crew did a fantastic job! I am beyond impressed with their work and attention to detail. Highly recommend Aguirre's Landscaping for your home."</p><div class="t-reviewer"><div class="t-av">P</div><div><div class="t-name">Paul Cassidy</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Luis and his team transformed our front yard completely. The mulching, edging, and cleanup were all done in one day. Very professional and the price was very fair. Will absolutely be calling them again this spring."</p><div class="t-reviewer"><div class="t-av">S</div><div><div class="t-name">Sue Sanderson</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"I can't say enough good things about Aguirre's Landscaping. They came out same week, gave us a fair quote, and the work was done beautifully. The crew was respectful of our property and left everything spotless."</p><div class="t-reviewer"><div class="t-av">B</div><div><div class="t-name">Brenda Singleton</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Finally found a landscaping company I can trust. Luis always answers his phone and the crew is always on time. My lawn has never looked better. Already recommended them to three neighbors."</p><div class="t-reviewer"><div class="t-av">J</div><div><div class="t-name">Jennifer R.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Had them install new mulch beds and reseed the back lawn. Excellent work, reasonable price. They really know what they're doing. Will definitely use Aguirre's again next season."</p><div class="t-reviewer"><div class="t-av">D</div><div><div class="t-name">Dave K.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Absolutely stunning work on our front landscape. The stone edging they put in is perfect. All of our neighbors have been asking who did it. We couldn't be more pleased with the results."</p><div class="t-reviewer"><div class="t-av">M</div><div><div class="t-name">Maria T.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"We hired Aguirre's for a full backyard cleanup and they went above and beyond. Everything was hauled away clean and the yard looked brand new. Incredible team, incredible results."</p><div class="t-reviewer"><div class="t-av">T</div><div><div class="t-name">Tom &amp; Lisa B.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"These guys are the real deal. On time, hard working, and the finished product speaks for itself. Hired them for lawn mowing all season and couldn't be happier with how the yard looks."</p><div class="t-reviewer"><div class="t-av">K</div><div><div class="t-name">Kevin S.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Luis was incredibly professional from the first phone call to the final cleanup. The crew worked efficiently and the attention to detail was impressive. My yard looks better than it ever has."</p><div class="t-reviewer"><div class="t-av">R</div><div><div class="t-name">Rachel M.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Our driveway edging and mulch work looks incredible. Priced fairly and done on time. Highly recommend to anyone in the Painesville and Lake County area looking for quality landscaping."</p><div class="t-reviewer"><div class="t-av">J</div><div><div class="t-name">James W.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Hired them for spring cleanup and they did an outstanding job. The beds look immaculate. Already booked them for fall cleanup too. Luis runs a very tight, professional operation."</p><div class="t-reviewer"><div class="t-av">S</div><div><div class="t-name">Sandra P.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"Aguirre's Landscaping did a wonderful job on our commercial property. Professional, thorough, and great value. We use them on a regular basis and are always satisfied with the results."</p><div class="t-reviewer"><div class="t-av">M</div><div><div class="t-name">Mike D.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div><p class="t-quote">"I was nervous about hiring a new company but Luis put my mind at ease immediately. The lawn looks amazing, they're always punctual, and the crew is courteous. Couldn't ask for more."</p><div class="t-reviewer"><div class="t-av">C</div><div><div class="t-name">Carol F.</div><div class="t-role">Verified Customer</div></div></div></article>
+        </div>
+        <!-- Set 2 — identical copy for seamless loop -->
+        <div class="rev-set" aria-hidden="true">
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Very hard working crew. We had fourteen yards of mulch put down and grass seed yesterday. The job was done in a few hours. The crew came on the day promised and even called the night before to remind us. The job looks great. Would definitely recommend this company."</p><div class="t-reviewer"><div class="t-av">C</div><div><div class="t-name">Cathy Genelius</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"The Aguirre's team came to redo our existing landscape bricking. The result was perfection. The bricks never looked as beautiful. Great workmanship from hard working guys. I highly recommend them for any job."</p><div class="t-reviewer"><div class="t-av">T</div><div><div class="t-name">Tim M</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Luis has been mowing my lawn all summer long and has always gone above and beyond to make sure everything is done right. I'd trust Luis and his team for any job, and would recommend Aguirre's Landscaping to anyone."</p><div class="t-reviewer"><div class="t-av">N</div><div><div class="t-name">Noah</div><div class="t-role">Local Guide</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"AMAZING work from this whole crew. They show up when they say and they all work hard to achieve every property owner's wishes. Five stars and more! I'll always call on them."</p><div class="t-reviewer"><div class="t-av">M</div><div><div class="t-name">Marcy L Brennan</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"So pleased with the amazing job Aguirre's landscaping did on my yard! They were so professional and responsive to all my questions. We appreciated their attention to detail and impeccable work."</p><div class="t-reviewer"><div class="t-av">A</div><div><div class="t-name">Angel Spagnoletti Pedley</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Exceeded my expectations! Luis and his crew did a fantastic job! I am beyond impressed with their work and attention to detail. Highly recommend Aguirre's Landscaping for your home."</p><div class="t-reviewer"><div class="t-av">P</div><div><div class="t-name">Paul Cassidy</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Luis and his team transformed our front yard completely. The mulching, edging, and cleanup were all done in one day. Very professional and the price was very fair. Will absolutely be calling them again this spring."</p><div class="t-reviewer"><div class="t-av">S</div><div><div class="t-name">Sue Sanderson</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"I can't say enough good things about Aguirre's Landscaping. They came out same week, gave us a fair quote, and the work was done beautifully. The crew was respectful of our property and left everything spotless."</p><div class="t-reviewer"><div class="t-av">B</div><div><div class="t-name">Brenda Singleton</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Finally found a landscaping company I can trust. Luis always answers his phone and the crew is always on time. My lawn has never looked better. Already recommended them to three neighbors."</p><div class="t-reviewer"><div class="t-av">J</div><div><div class="t-name">Jennifer R.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Had them install new mulch beds and reseed the back lawn. Excellent work, reasonable price. They really know what they're doing. Will definitely use Aguirre's again next season."</p><div class="t-reviewer"><div class="t-av">D</div><div><div class="t-name">Dave K.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Absolutely stunning work on our front landscape. The stone edging they put in is perfect. All of our neighbors have been asking who did it. We couldn't be more pleased with the results."</p><div class="t-reviewer"><div class="t-av">M</div><div><div class="t-name">Maria T.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"We hired Aguirre's for a full backyard cleanup and they went above and beyond. Everything was hauled away clean and the yard looked brand new. Incredible team, incredible results."</p><div class="t-reviewer"><div class="t-av">T</div><div><div class="t-name">Tom &amp; Lisa B.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"These guys are the real deal. On time, hard working, and the finished product speaks for itself. Hired them for lawn mowing all season and couldn't be happier with how the yard looks."</p><div class="t-reviewer"><div class="t-av">K</div><div><div class="t-name">Kevin S.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Luis was incredibly professional from the first phone call to the final cleanup. The crew worked efficiently and the attention to detail was impressive. My yard looks better than it ever has."</p><div class="t-reviewer"><div class="t-av">R</div><div><div class="t-name">Rachel M.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Our driveway edging and mulch work looks incredible. Priced fairly and done on time. Highly recommend to anyone in the Painesville and Lake County area looking for quality landscaping."</p><div class="t-reviewer"><div class="t-av">J</div><div><div class="t-name">James W.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Hired them for spring cleanup and they did an outstanding job. The beds look immaculate. Already booked them for fall cleanup too. Luis runs a very tight, professional operation."</p><div class="t-reviewer"><div class="t-av">S</div><div><div class="t-name">Sandra P.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"Aguirre's Landscaping did a wonderful job on our commercial property. Professional, thorough, and great value. We use them on a regular basis and are always satisfied with the results."</p><div class="t-reviewer"><div class="t-av">M</div><div><div class="t-name">Mike D.</div><div class="t-role">Verified Customer</div></div></div></article>
+          <article class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">"I was nervous about hiring a new company but Luis put my mind at ease immediately. The lawn looks amazing, they're always punctual, and the crew is courteous. Couldn't ask for more."</p><div class="t-reviewer"><div class="t-av">C</div><div><div class="t-name">Carol F.</div><div class="t-role">Verified Customer</div></div></div></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-cta">
+      <a href="https://nextdoor.com/pages/aguirres-landscaping-llc-painesville-oh" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">Read More Reviews</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SERVICES ════════ -->
+<section id="services-intro" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div data-sr style="text-align:center; padding-bottom:56px;">
+      <span class="eyebrow">Our Services</span>
+      <h2 class="section-h" id="svc-h">Complete Outdoor Solutions</h2>
+      <p class="section-p" style="max-width:560px; margin:0 auto;">From routine lawn care to complete landscape transformations — every job delivered with precision and pride.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services-cards" aria-label="Service offerings">
+  <div class="wrap">
+    <div class="svc-grid">
+
+      <div class="svc-item" data-sr data-d="1">
+        <div class="svc-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="svc-name">Lawn Mowing</h3>
+        <p class="svc-desc">Crisp, even cuts on a schedule you can count on. We leave your lawn looking immaculate every single visit.</p>
+        <ul class="svc-list"><li>Scheduled recurring service</li><li>Edge trimming included</li><li>Clipping cleanup</li></ul>
+      </div>
+
+      <div class="svc-item" data-sr data-d="2">
+        <div class="svc-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <h3 class="svc-name">Mulching</h3>
+        <p class="svc-desc">Professional mulch installation that protects your beds, locks in moisture, and gives your landscape a polished finish.</p>
+        <ul class="svc-list"><li>Bulk or bagged mulch</li><li>Bed edging & prep</li><li>Same-day installation</li></ul>
+      </div>
+
+      <div class="svc-item" data-sr data-d="1">
+        <div class="svc-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22V12M5 12H2a10 10 0 0 0 20 0h-3M12 2v4M4.93 4.93l2.83 2.83M19.07 4.93l-2.83 2.83"/></svg>
+        </div>
+        <h3 class="svc-name">Grass Seeding</h3>
+        <p class="svc-desc">Expert seeding that restores bare patches and thin turf, bringing your lawn back full, thick, and lush.</p>
+        <ul class="svc-list"><li>Overseeding & bare areas</li><li>Soil prep & fertilizer</li><li>Seasonal scheduling</li></ul>
+      </div>
+
+      <div class="svc-item" data-sr data-d="2">
+        <div class="svc-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3 class="svc-name">Landscape Installations</h3>
+        <p class="svc-desc">From concept to completion — we design and install lasting outdoor features that transform your property.</p>
+        <ul class="svc-list"><li>Garden beds & borders</li><li>Plant & shrub installation</li><li>Drainage solutions</li></ul>
+      </div>
+
+      <div class="svc-item" data-sr data-d="1">
+        <div class="svc-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h3 class="svc-name">Stone &amp; Brick Work</h3>
+        <p class="svc-desc">Expert hardscaping in premium stone and brick, built to last decades and designed to impress from the curb.</p>
+        <ul class="svc-list"><li>Retaining walls</li><li>Landscape edging</li><li>Decorative stonework</li></ul>
+      </div>
+
+      <div class="svc-item" data-sr data-d="2">
+        <div class="svc-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 21l9-9 9 9M6 18l6-6 6 6M3 12h18"/></svg>
+        </div>
+        <h3 class="svc-name">Walkway Design</h3>
+        <p class="svc-desc">Beautiful, functional walkways that enhance curb appeal and guide guests through your outdoor space in style.</p>
+        <ul class="svc-list"><li>Paver & brick paths</li><li>Natural stone options</li><li>Full design consultation</li></ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FULL-BLEED ════════ -->
+<section id="reliable" aria-label="Our commitment">
+  <div class="wrap">
+    <div class="reliable-inner">
+      <div>
+        <div class="divider" style="margin-bottom:24px;">
+          <div class="divider-line divider-line-dark" style="background-image:repeating-linear-gradient(90deg,rgba(158,213,140,.3) 0,rgba(158,213,140,.3) 4px,transparent 4px,transparent 12px)"></div>
+          <span class="divider-icon" style="color:#9ed58c;margin:0 10px;"><svg viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M12 2a10 10 0 0 1 10 10c0 2.76-1.12 5.26-2.93 7.07M12 2a10 10 0 0 0-10 10c0 2.76 1.12 5.26 2.93 7.07"/></svg></span>
+          <div class="divider-line divider-line-dark" style="background-image:repeating-linear-gradient(90deg,rgba(158,213,140,.3) 0,rgba(158,213,140,.3) 4px,transparent 4px,transparent 12px)"></div>
+        </div>
+        <h3 class="reliable-h">Reliable Lawn Care That Keeps Your Property Looking Its Best</h3>
+      </div>
+      <div class="reliable-right">
+        <span class="reliable-label">Devoted to Outstanding Service</span>
+        <p class="reliable-p">Whether it's a weekly mow or a full landscape overhaul, Aguirre's Landscaping delivers consistent results that make your neighbors take notice. We're not done until you're completely satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PORTFOLIO GALLERY ════════ -->
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lb-x" id="lbX">✕</button><img src="" alt="" id="lbImg"></div>
+
+
+<!-- ════════ CONTACT ════════ -->
+<section id="contact" aria-labelledby="con-h">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow contact-lbl" data-sr>Get In Touch</span>
+        <h2 class="contact-h" id="con-h" data-sr data-d="1">Let's Talk About Your Project</h2>
+        <p class="contact-p" data-sr data-d="2">Fill out the form and Luis will be in touch with a free estimate. We respond quickly and always show up when promised.</p>
+        <div class="contact-details" data-sr data-d="3">
+          <div class="cdet">
+            <div class="cdet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="cdet-lbl">Service Area</div><div class="cdet-val">Painesville, OH · Lake County &amp; Surrounding Areas</div></div>
+          </div>
+          <div class="cdet">
+            <div class="cdet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="cdet-lbl">Hours</div><div class="cdet-val">Monday–Saturday: 7:00am – 7:00pm</div></div>
+          </div>
+          <div class="cdet">
+            <div class="cdet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+            <div><div class="cdet-lbl">Nextdoor</div><div class="cdet-val"><a href="https://nextdoor.com/pages/aguirres-landscaping-llc-painesville-oh" target="_blank" rel="noopener noreferrer">View Our Profile &amp; Reviews →</a></div></div>
+          </div>
+        </div>
+        <div class="soc-row" data-sr data-d="4">
+          <a href="https://nextdoor.com/pages/aguirres-landscaping-llc-painesville-oh" target="_blank" rel="noopener noreferrer" class="soc-pill"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Nextdoor</a>
+          <a href="#" class="soc-pill"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg> Facebook</a>
+        </div>
+      </div>
+      <div class="form-card" data-sr="right">
+        <div id="formInner">
+          <h3 class="form-hd">Request a Free Estimate</h3>
+          <form id="qForm" novalidate>
+            <div class="form-row2">
+              <div class="fg"><label for="fn">Full Name *</label><input type="text" id="fn" name="name" placeholder="John Smith" required autocomplete="name"></div>
+              <div class="fg"><label for="fp">Phone Number</label><input type="tel" id="fp" name="phone" placeholder="(440) 555-0123" autocomplete="tel"></div>
+            </div>
+            <div class="fg"><label for="fe">Email Address *</label><input type="email" id="fe" name="email" placeholder="john@example.com" required autocomplete="email"></div>
+            <div class="fg">
+              <label for="fs">Service Needed *</label>
+              <select id="fs" name="service" required>
+                <option value="" disabled selected>Select a service…</option>
+                <option>Lawn Mowing</option><option>Mulching</option><option>Grass Seeding</option>
+                <option>Landscape Installations</option><option>Stone &amp; Brick Work</option>
+                <option>Walkway Design</option><option>Multiple Services</option><option>Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="fg"><label for="fm">Project Details</label><textarea id="fm" name="message" placeholder="Describe your property, scope of work, or any questions…"></textarea></div>
+            <button type="submit" class="btn-submit" id="subBtn">
+              Request an Estimate
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="form-success" id="fSuccess">
+          <div class="fs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3 class="fs-h">Request Sent!</h3>
+          <p class="fs-p">Thank you — Luis will be in touch shortly with your free, no-obligation estimate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-img"><img src="https://us1-photo.nextdoor.com//business_logo/e7/9c/e79c9dc01e189e78e458d21e0f027bfa.jpeg" alt="Aguirre's Landscaping LLC"></div>
+          <div class="footer-logo-name">Aguirre's <span>Landscaping</span> LLC</div>
+        </div>
+        <p class="footer-tagline">Professional landscaping services in Painesville, OH and surrounding Lake County communities.</p>
+        <div class="footer-social">
+          <a href="https://nextdoor.com/pages/aguirres-landscaping-llc-painesville-oh" target="_blank" rel="noopener noreferrer" class="f-soc" aria-label="Nextdoor"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+          <a href="#" class="f-soc" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <div class="footer-contact">
+          <div class="fci"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Painesville, OH<br>Lake County &amp; Surrounding Areas</span></div>
+          <div class="fci"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Mon–Sat: 7am – 7pm</span></div>
+          <div class="fci"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><a href="https://nextdoor.com/pages/aguirres-landscaping-llc-painesville-oh" target="_blank" rel="noopener noreferrer">Nextdoor Profile</a></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li><a href="#">Monday: 7am – 7pm</a></li>
+          <li><a href="#">Tuesday: 7am – 7pm</a></li>
+          <li><a href="#">Wednesday: 7am – 7pm</a></li>
+          <li><a href="#">Thursday: 7am – 7pm</a></li>
+          <li><a href="#">Friday: 7am – 7pm</a></li>
+          <li><a href="#">Saturday: 7am – 7pm</a></li>
+          <li><a href="#" style="color:rgba(255,255,255,.28)">Sunday: Closed</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services-intro">Services</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#gslider">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://nextdoor.com/pages/aguirres-landscaping-llc-painesville-oh" target="_blank" rel="noopener noreferrer">Nextdoor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">Copyright 2025 Aguirre's Landscaping LLC · Painesville, OH · All Rights Reserved</p>
+      <button class="back-top" id="backTop">Back to Top <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ── Hero parallax ─────────────── */
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll', () => {
+  if (window.scrollY < window.innerHeight)
+    heroBg.style.transform = 'translateY(' + (window.scrollY * 0.18) + 'px)';
+}, { passive:true });
+
+/* ── Nav active ────────────────── */
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+  });
+  navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, { passive:true });
+
+/* ── Mobile menu ───────────────── */
+const hamBtn = document.getElementById('hamBtn');
+const mobMenu = document.getElementById('mobMenu');
+const mobX = document.getElementById('mobX');
+const openM  = () => { hamBtn.classList.add('open'); mobMenu.classList.add('open'); hamBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; };
+const closeM = () => { hamBtn.classList.remove('open'); mobMenu.classList.remove('open'); hamBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; };
+hamBtn.addEventListener('click', () => mobMenu.classList.contains('open') ? closeM() : openM());
+mobX.addEventListener('click', closeM);
+document.querySelectorAll('.mob-a').forEach(a => a.addEventListener('click', closeM));
+
+/* ── Scroll reveal ─────────────── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold:.08, rootMargin:'0px 0px -36px 0px' });
+document.querySelectorAll('[data-sr]').forEach(el => io.observe(el));
+
+/* ── Gallery slider drag ───────── */
+(function(){
+  const track = document.getElementById('gTrack');
+  if (!track) return;
+  let drag = false, sx = 0, sl = 0;
+  track.addEventListener('mousedown', e => { drag = true; sx = e.pageX; sl = track.scrollLeft; track.style.cursor='grabbing'; });
+  window.addEventListener('mousemove', e => { if (drag) track.scrollLeft = sl - (e.pageX - sx); });
+  window.addEventListener('mouseup', () => { drag = false; track.style.cursor=''; });
+})();
+
+/* ── Lightbox ──────────────────── */
+(function(){
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbX = document.getElementById('lbX');
+  document.querySelectorAll('.gslider-item img, .portfolio-img img').forEach(img => {
+    img.closest('.gslider-item, .portfolio-img').addEventListener('click', () => {
+      lbImg.src = img.src.replace(/w=\d+/, 'w=1600');
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+  lbX.addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+})();
+
+/* ── Contact form ──────────────── */
+(function(){
+  const form = document.getElementById('qForm');
+  const inner = document.getElementById('formInner');
+  const succ = document.getElementById('fSuccess');
+  const btn = document.getElementById('subBtn');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    ['fn','fe','fs'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.classList.add('err'); el.addEventListener('input', () => el.classList.remove('err'), { once:true }); ok = false; }
+    });
+    if (!ok) { document.getElementById('fn').focus(); return; }
+    btn.textContent = 'Sending…'; btn.disabled = true;
+    setTimeout(() => { inner.style.display='none'; succ.classList.add('show'); }, 1100);
+  });
+})();
+
+/* ── Back to top ───────────────── */
+document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+})();
+</script>
+</body>
+</html>
